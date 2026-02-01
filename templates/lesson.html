@@ -1,0 +1,101 @@
+<!-----------------<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ course|capitalize }} Lesson - Smart3D Learning</title>
+
+  <!-- Global CSS (navbar, base styles) -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+  <!-- Lesson-specific CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/lesson.css') }}">
+</head>
+
+<!-- 🔹 Add course as body class -->
+<body class="{{ course }}">
+
+  <!-- Navbar -->
+  <header>
+    <a href="{{ url_for('index') }}">
+      <img src="{{ url_for('static', filename='assets/images/logo.png') }}" alt="Logo" class="logo">
+    </a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="{{ url_for('index') }}">Home</a></li>
+        <li><a href="{{ url_for('courses') }}">Courses</a></li>
+        <li><a href="{{ url_for('logout') }}">Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Lesson Container -->
+  <div class="lesson-container">
+    <!-- Left: Lesson content -->
+    <div class="lesson-content">
+      <h2>{{ course|capitalize }} Lesson</h2>
+      <p>
+        Welcome to the {{ course|capitalize }} course. The AI tutor will guide you step by step.
+        Ask questions anytime and interact with your tutor.
+      </p>
+
+      <!-- Lesson Video -->
+      <div class="lesson-video">
+        <video controls>
+          <source src="{{ url_for('static', filename='assets/videos/intro.mp4') }}" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+    </div>
+
+    <!-- Right: AI Assistant -->
+    <div class="lesson-assistant">
+      <div class="chat-header">
+        <img src="{{ url_for('static', filename='assets/images/avatar.png') }}" alt="AI Avatar" />
+        <strong>AI Tutor</strong>
+      </div>
+
+      <!-- Messages -->
+      <div id="chat-box"></div>
+
+      <!-- Chat Input -->
+      <div class="chat-input">
+        <input type="text" id="user-input" placeholder="Type your question..." />
+        <button onclick="sendMessage()">Send</button>
+      </div>
+
+      <!-- Audio playback for AI voice -->
+      <audio id="avatar-voice" hidden></audio>
+    </div>
+  </div>
+
+  <!-- Chat Script -->
+  <script>
+    async function sendMessage() {
+      const inputBox = document.getElementById("user-input");
+      const chatBox = document.getElementById("chat-box");
+      const userMessage = inputBox.value.trim();
+
+      if (!userMessage) return;
+
+      // Show user message
+      chatBox.innerHTML += `<div class="chat-message user">${userMessage}</div>`;
+      inputBox.value = "";
+
+      // Send to Flask backend
+      let res = await fetch("/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: userMessage })
+      });
+
+      let data = await res.json();
+
+      // Show AI reply
+      chatBox.innerHTML += `<div class="chat-message ai">${data.reply}</div>`;
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ course.title() }} Lessons - Smart3D Learning</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <header>
+    <a href="{{ url_for('index') }}">
+      <img src="{{ url_for('static', filename='assets/images/logo.png') }}" alt="Logo" class="logo">
+    </a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="{{ url_for('index') }}">Home</a></li>
+        <li><a href="{{ url_for('about') }}">About</a></li>
+        <li><a href="{{ url_for('courses') }}">Courses</a></li>
+        <li><a href="{{ url_for('quizzes') }}">Quiz</a></li>
+        <li><a href="{{ url_for('logout') }}">Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Lessons Section -->
+  <section class="courses-section">
+    <h2>{{ course.title() }} - Lessons</h2>
+
+    <div class="courses-grid">
+      {% for lesson in lessons %}
+      <div class="course-card">
+        <i class="fas fa-book course-icon"></i>
+        <h3>{{ lesson.title }}</h3>
+        <p>Lesson {{ lesson.id }} of {{ course.title() }}</p>
+        <a href="{{ url_for('learning_hub', course=course, lesson_id=lesson.id) }}" class="btn">Start Lesson</a>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+</body>
+</html>

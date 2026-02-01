@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Courses - Smart3D Learning</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <header>
+    <a href="{{ url_for('index') }}">
+      <img src="{{ url_for('static', filename='assets/images/logo.png') }}" alt="Logo" class="logo">
+    </a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="{{ url_for('index') }}">Home</a></li>
+        <li><a href="{{ url_for('about') }}">About</a></li>
+        <li><a href="{{ url_for('courses') }}" class="active">Courses</a></li>
+        <li><a href="{{ url_for('quizzes') }}">Quiz</a></li>
+        <li><a href="{{ url_for('login') }}">Login</a></li>
+        <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Background Video -->
+  <video autoplay muted loop class="bg-video">
+    <source src="{{ url_for('static', filename='assets/images/background.mp4') }}" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+
+  <!-- Courses Section -->
+  <section class="courses-section">
+    <h2 class="section-title">Our Courses</h2>
+
+    <!-- Courses Grid -->
+    <div class="courses-grid">
+
+      <div class="course-card biology">
+        <i class="fas fa-dna course-icon"></i>
+        <h3>Biology</h3>
+        <p>Learn about life, organisms, and ecosystems.</p>
+        <a href="{{ url_for('course_lessons', course='biology') }}" class="btn">Start Learning</a>
+      </div>
+
+      <div class="course-card math">
+        <i class="fas fa-square-root-alt course-icon"></i>
+        <h3>Math</h3>
+        <p>Master numbers, equations, and problem-solving.</p>
+        <a href="{{ url_for('course_lessons', course='math') }}" class="btn">Start Learning</a>
+      </div>
+
+      <div class="course-card physics">
+        <i class="fas fa-atom course-icon"></i>
+        <h3>Physics</h3>
+        <p>Explore motion, energy, and the laws of nature.</p>
+        <a href="{{ url_for('course_lessons', course='physics') }}" class="btn">Start Learning</a>
+      </div>
+
+      <div class="course-card chemistry">
+        <i class="fas fa-vial course-icon"></i>
+        <h3>Chemistry</h3>
+        <p>Understand atoms, reactions, and the periodic table.</p>
+        <a href="{{ url_for('course_lessons', course='chemistry') }}" class="btn">Start Learning</a>
+      </div>
+
+      <div class="course-card ai">
+        <i class="fas fa-robot course-icon"></i>
+        <h3>Artificial Intelligence</h3>
+        <p>Dive into AI concepts, machine learning, and smart systems.</p>
+        <a href="{{ url_for('course_lessons', course='ai') }}" class="btn">Start Learning</a>
+      </div>
+
+      <div class="course-card cs">
+        <i class="fas fa-laptop-code course-icon"></i>
+        <h3>Computer Science</h3>
+        <p>Learn programming, algorithms, and the foundations of computing.</p>
+        <a href="{{ url_for('course_lessons', course='cs') }}" class="btn">Start Learning</a>
+      </div>
+
+    </div>
+  </section>
+</body>
+</html>

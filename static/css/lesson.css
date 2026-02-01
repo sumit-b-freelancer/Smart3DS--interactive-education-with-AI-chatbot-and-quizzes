@@ -1,0 +1,139 @@
+/* ===========================
+   Lesson Page Styling
+=========================== */
+
+/* Common Layout */
+.lesson-container {
+  display: flex;
+  gap: 20px;
+  padding: 30px;
+  min-height: calc(100vh - 80px);
+}
+
+.lesson-content {
+  flex: 2;
+  border-radius: 16px;
+  padding: 25px;
+  color: white;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.lesson-content h2 {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.lesson-content p {
+  font-size: 1.1rem;
+  line-height: 1.5;
+}
+
+/* Video */
+.lesson-video {
+  margin-top: 20px;
+}
+
+.lesson-video video {
+  width: 100%;
+  max-width: 650px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* AI Assistant */
+.lesson-assistant {
+  flex: 1;
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.chat-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.chat-header img {
+  width: 32px;
+  height: 32px;
+}
+
+#chat-box {
+  flex: 1;
+  overflow-y: auto;
+  margin-bottom: 15px;
+  padding-right: 5px;
+}
+
+.chat-input {
+  display: flex;
+  gap: 10px;
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+.chat-input button {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* ======================================
+   Subject-specific themes
+====================================== */
+
+/* Biology */
+body.biology .lesson-container {
+  background: linear-gradient(135deg, #4caf50, #81c784);
+}
+body.biology .lesson-content h2 { color: #ffeb3b; }
+body.biology .chat-input button { background: #4caf50; }
+
+/* Math */
+body.math .lesson-container {
+  background: linear-gradient(135deg, #ff9800, #ffb74d);
+}
+body.math .lesson-content h2 { color: #fff176; }
+body.math .chat-input button { background: #ff9800; }
+
+/* Physics */
+body.physics .lesson-container {
+  background: linear-gradient(135deg, #2196f3, #64b5f6);
+}
+body.physics .lesson-content h2 { color: #90caf9; }
+body.physics .chat-input button { background: #2196f3; }
+
+/* Chemistry */
+body.chemistry .lesson-container {
+  background: linear-gradient(135deg, #9c27b0, #ba68c8);
+}
+body.chemistry .lesson-content h2 { color: #e1bee7; }
+body.chemistry .chat-input button { background: #9c27b0; }
+
+/* Artificial Intelligence */
+body.ai .lesson-container {
+  background: linear-gradient(135deg, #f44336, #ef9a9a);
+}
+body.ai .lesson-content h2 { color: #ffcdd2; }
+body.ai .chat-input button { background: #f44336; }
+
+/* Computer Science */
+body.cs .lesson-container {
+  background: linear-gradient(135deg, #00bcd4, #80deea);
+}
+body.cs .lesson-content h2 { color: #b2ebf2; }
+body.cs .chat-input button { background: #00bcd4; }

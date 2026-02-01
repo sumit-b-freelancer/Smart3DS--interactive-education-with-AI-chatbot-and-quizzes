@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Smart3D</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #121212;
+            color: #fff;
+        }
+        .dashboard-container {
+            display: flex;
+            height: 100vh;
+        }
+        .sidebar {
+            width: 220px;
+            background: #1f1f2e;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+        .sidebar h2 {
+            text-align: center;
+            color: #b19cd9;
+            margin-bottom: 20px;
+        }
+        .sidebar a {
+            color: #fff;
+            text-decoration: none;
+            margin: 10px 0;
+            padding: 10px;
+            display: block;
+            border-radius: 6px;
+        }
+        .sidebar a:hover {
+            background: #6c63ff;
+        }
+        .main-content {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .header h1 {
+            color: #b19cd9;
+        }
+        .stats {
+            display: flex;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .card {
+            flex: 1;
+            background: #1e1e2e;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .card h3 {
+            margin: 0;
+            font-size: 1.2em;
+            color: #b19cd9;
+        }
+        .card p {
+            font-size: 1.5em;
+            margin: 10px 0 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: #1e1e2e;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #333;
+        }
+        th {
+            background: #2c2c3c;
+            color: #b19cd9;
+        }
+        .btn {
+            display: inline-block;
+            background: #6c63ff;
+            color: #fff;
+            padding: 8px 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            margin-top: 10px;
+            border: none;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background: #5a52e0;
+        }
+        .quiz-form {
+            background: #1e1e2e;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid #333;
+            background: #2c2c3c;
+            color: white;
+        }
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .option-input {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        .option-input input {
+            flex: 1;
+        }
+        .chart-container {
+            background: #1e1e2e;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <h2>Admin Panel</h2>
+            <a href="#" onclick="showSection('dashboard')">Dashboard</a>
+            <a href="#" onclick="showSection('manage-courses')">Manage Courses</a>
+            <a href="#" onclick="showSection('manage-quizzes')">Manage Quizzes</a>
+            <a href="#" onclick="showSection('students')">Students</a>
+            <a href="#" onclick="showSection('reports')">Reports</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header">
+                <h1>Welcome, {{ session.get('username', 'Admin') }}</h1>
+            </div>
+
+            <!-- Dashboard Section -->
+            <div id="dashboard-section">
+                <!-- Quick Stats -->
+                <div class="stats">
+                    <div class="card">
+                        <h3>Total Students</h3>
+                        <p>{{ total_students }}</p>
+                    </div>
+                    <div class="card">
+                        <h3>Total Courses</h3>
+                        <p>{{ total_courses }}</p>
+                    </div>
+                    <div class="card">
+                        <h3>Avg Score</h3>
+                        <p>{{ avg_score }}%</p>
+                    </div>
+                </div>
+
+                <!-- Registered Users Table -->
+                <h2>Registered Users</h2>
+                <table>
+                    <tr>
+                        <th>ID</th>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                    </tr>
+                    {% for user in users %}
+                    <tr>
+                        <td>{{ user.id }}</td>
+                        <td>{{ user.username }}</td>
+                        <td>{{ user.email }}</td>
+                        <td>{{ user.role }}</td>
+                    </tr>
+                    {% endfor %}
+                </table>
+
+                <a href="#" class="btn" onclick="showSection('reports')">Generate Report</a>
+            </div>
+
+            <!-- Manage Courses Section -->
+            <div id="manage-courses-section" style="display: none;">
+                <h2>Manage Courses</h2>
+                
+                <div class="quiz-form">
+                    <h3>Add New Course</h3>
+                    <form id="course-form">
+                        <div class="form-group">
+                            <label for="course-name">Course Name:</label>
+                            <input type="text" id="course-name" name="course_name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="course-description">Description:</label>
+                            <textarea id="course-description" name="course_description" rows="3" required></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="course-subject">Subject:</label>
+                            <select id="course-subject" name="course_subject">
+                                <option value="biology">Biology</option>
+                                <option value="math">Math</option>
+                                <option value="physics">Physics</option>
+                                <option value="chemistry">Chemistry</option>
+                                <option value="ai">Artificial Intelligence</option>
+                                <option value="cs">Computer Science</option>
+                            </select>
+                        </div>
+                        
+                        <button type="submit" class="btn">Add Course</button>
+                    </form>
+                </div>
+                
+                <h3>Existing Courses</h3>
+                <table>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Subject</th>
+                        <th>Lessons</th>
+                        <th>Actions</th>
+                    </tr>
+                    <tr>
+                        <td>1</td>
+                        <td>Biology - Study of Life</td>
+                        <td>Biology</td>
+                        <td>6</td>
+                        <td>
+                            <button class="btn">Edit</button>
+                            <button class="btn">Delete</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Computer Science - Foundations</td>
+                        <td>CS</td>
+                        <td>6</td>
+                        <td>
+                            <button class="btn">Edit</button>
+                            <button class="btn">Delete</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>Mathematics - The Language of Science</td>
+                        <td>Math</td>
+                        <td>6</td>
+                        <td>
+                            <button class="btn">Edit</button>
+                            <button class="btn">Delete</button>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- Manage Quizzes Section -->
+            <div id="manage-quizzes-section" style="display: none;">
+                <h2>Manage Quizzes</h2>
+                
+                <div class="quiz-form">
+                    <h3>Add New Quiz Question</h3>
+                    <form id="quiz-form">
+                        <div class="form-group">
+                            <label for="subject">Subject:</label>
+                            <select id="subject" name="subject">
+                                <option value="biology">Biology</option>
+                                <option value="math">Math</option>
+                                <option value="physics">Physics</option>
+                                <option value="chemistry">Chemistry</option>
+                                <option value="ai">Artificial Intelligence</option>
+                                <option value="cs">Computer Science</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="question">Question:</label>
+                            <textarea id="question" name="question" rows="3" required></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Options:</label>
+                            <div class="options-container" id="options-container">
+                                <div class="option-input">
+                                    <input type="text" name="options[]" placeholder="Option 1" required>
+                                    <button type="button" class="btn" onclick="removeOption(this)">Remove</button>
+                                </div>
+                                <div class="option-input">
+                                    <input type="text" name="options[]" placeholder="Option 2" required>
+                                    <button type="button" class="btn" onclick="removeOption(this)">Remove</button>
+                                </div>
+                            </div>
+                            <button type="button" class="btn" onclick="addOption()">Add Option</button>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="correct-answer">Correct Answer:</label>
+                            <input type="text" id="correct-answer" name="correct_answer" required>
+                        </div>
+                        
+                        <button type="submit" class="btn">Add Question</button>
+                    </form>
+                </div>
+                
+                <h3>Existing Quiz Questions</h3>
+                <div id="quiz-questions-list">
+                    <!-- Quiz questions will be loaded here dynamically -->
+                </div>
+            </div>
+
+            <!-- Students Section -->
+            <div id="students-section" style="display: none;">
+                <h2>Student Management</h2>
+                
+                <h3>Students Only</h3>
+                <table id="students-table">
+                    <tr>
+                        <th>ID</th>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                    </tr>
+                    {% for user in users %}
+                        {% if user.role == 'student' %}
+                        <tr>
+                            <td>{{ user.id }}</td>
+                            <td>{{ user.username }}</td>
+                            <td>{{ user.email }}</td>
+                            <td>{{ user.role }}</td>
+                        </tr>
+                        {% endif %}
+                    {% endfor %}
+                </table>
+                
+                <h3 style="margin-top: 30px;">Actions</h3>
+                <div>
+                    <button class="btn">Send Notification</button>
+                    <button class="btn">Export Student Data</button>
+                    <button class="btn">Reset Password</button>
+                </div>
+            </div>
+
+            <!-- Reports Section -->
+            <div id="reports-section" style="display: none;">
+                <h2>Reports & Analytics</h2>
+                
+                <!-- Student Selection Dropdown -->
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label for="student-selector">Select Student:</label>
+                    <select id="student-selector" onchange="loadStudentReport()">
+                        <option value="">-- Select a Student --</option>
+                        {% for user in users %}
+                            {% if user.role == 'student' %}
+                                <option value="{{ user.id }}">{{ user.username }} ({{ user.email }})</option>
+                            {% endif %}
+                        {% endfor %}
+                    </select>
+                    <button class="btn" onclick="resetReport()" style="margin-left: 10px;">Reset to Overall Report</button>
+                </div>
+                
+                <!-- Individual Student Report Section (Initially Hidden) -->
+                <div id="student-report" style="display: none; background: #1e1e2e; padding: 20px; border-radius: 10px; margin-bottom: 20px;">
+                    <h3>Individual Student Report</h3>
+                    <div id="student-report-content">
+                        <!-- Student report content will be loaded here dynamically -->
+                    </div>
+                </div>
+                
+                <!-- Overall Performance Charts -->
+                <div class="chart-container">
+                    <h3>Student Performance Chart</h3>
+                    <canvas id="performanceChart" width="400" height="200"></canvas>
+                </div>
+                
+                <div class="chart-container">
+                    <h3>Course Completion Rates</h3>
+                    <canvas id="completionChart" width="400" height="200"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Store users data in a JavaScript variable
+        const usersData = {{ users|tojson }};
+        
+        // Show/hide sections
+        function showSection(section) {
+            // Hide all sections
+            document.getElementById('dashboard-section').style.display = 'block';
+            document.getElementById('manage-courses-section').style.display = 'none';
+            document.getElementById('manage-quizzes-section').style.display = 'none';
+            document.getElementById('students-section').style.display = 'none';
+            document.getElementById('reports-section').style.display = 'none';
+            
+            // Show selected section
+            if (section === 'manage-courses') {
+                document.getElementById('dashboard-section').style.display = 'none';
+                document.getElementById('manage-courses-section').style.display = 'block';
+            } else if (section === 'manage-quizzes') {
+                document.getElementById('dashboard-section').style.display = 'none';
+                document.getElementById('manage-quizzes-section').style.display = 'block';
+            } else if (section === 'students') {
+                document.getElementById('dashboard-section').style.display = 'none';
+                document.getElementById('students-section').style.display = 'block';
+            } else if (section === 'reports') {
+                document.getElementById('dashboard-section').style.display = 'none';
+                document.getElementById('reports-section').style.display = 'block';
+            }
+        }
+        
+        // Load individual student report
+        function loadStudentReport() {
+            const studentId = document.getElementById('student-selector').value;
+            
+            if (studentId) {
+                // Find the selected student
+                const selectedStudent = usersData.find(user => user.id == studentId);
+                
+                if (selectedStudent) {
+                    const studentReportContent = document.getElementById('student-report-content');
+                    studentReportContent.innerHTML = `
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+                            <div>
+                                <h4>${selectedStudent.username}</h4>
+                                <p>Email: ${selectedStudent.email}</p>
+                                <p>ID: ${selectedStudent.id}</p>
+                            </div>
+                            <div>
+                                <p><strong>Enrollment Date:</strong> Oct 15, 2025</p>
+                                <p><strong>Last Active:</strong> Nov 2, 2025</p>
+                            </div>
+                        </div>
+                        
+                        <div style="display: flex; gap: 20px; margin-bottom: 20px;">
+                            <div style="flex: 1; background: #2c2c3c; padding: 15px; border-radius: 8px;">
+                                <h4>Course Progress</h4>
+                                <p>Biology: 60% (3/5 lessons)</p>
+                                <p>Math: 40% (2/5 lessons)</p>
+                                <p>Computer Science: 80% (4/5 lessons)</p>
+                            </div>
+                            <div style="flex: 1; background: #2c2c3c; padding: 15px; border-radius: 8px;">
+                                <h4>Quiz Performance</h4>
+                                <p>Biology Quiz: 85% (17/20)</p>
+                                <p>Math Quiz: 70% (14/20)</p>
+                                <p>CS Quiz: 90% (18/20)</p>
+                            </div>
+                        </div>
+                        
+                        <div style="background: #2c2c3c; padding: 15px; border-radius: 8px;">
+                            <h4>Recent Activity</h4>
+                            <ul>
+                                <li>Completed Biology Lesson 3 - Genetics Basics (2 days ago)</li>
+                                <li>Scored 85% on Biology Quiz (1 day ago)</li>
+                                <li>Started Computer Science Lesson 5 - Web Basics (today)</li>
+                            </ul>
+                        </div>
+                    `;
+                    
+                    document.getElementById('student-report').style.display = 'block';
+                }
+            } else {
+                document.getElementById('student-report').style.display = 'none';
+            }
+        }
+        
+        // Reset to overall report
+        function resetReport() {
+            document.getElementById('student-selector').value = '';
+            document.getElementById('student-report').style.display = 'none';
+        }
+        
+        // Add/remove quiz options
+        function addOption() {
+            const container = document.getElementById('options-container');
+            const optionDiv = document.createElement('div');
+            optionDiv.className = 'option-input';
+            optionDiv.innerHTML = `
+                <input type="text" name="options[]" placeholder="Option ${container.children.length + 1}" required>
+                <button type="button" class="btn" onclick="removeOption(this)">Remove</button>
+            `;
+            container.appendChild(optionDiv);
+        }
+        
+        function removeOption(button) {
+            if (document.getElementById('options-container').children.length > 2) {
+                button.parentElement.remove();
+            } else {
+                alert('At least 2 options are required');
+            }
+        }
+        
+        // Initialize charts
+        document.addEventListener('DOMContentLoaded', function() {
+            // Performance Chart
+            const performanceCtx = document.getElementById('performanceChart').getContext('2d');
+            const performanceChart = new Chart(performanceCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Biology', 'Math', 'Physics', 'Chemistry', 'AI', 'CS'],
+                    datasets: [{
+                        label: 'Average Score (%)',
+                        data: [85, 78, 82, 76, 88, 80],
+                        backgroundColor: [
+                            'rgba(255, 99, 132, 0.2)',
+                            'rgba(54, 162, 235, 0.2)',
+                            'rgba(255, 205, 86, 0.2)',
+                            'rgba(75, 192, 192, 0.2)',
+                            'rgba(153, 102, 255, 0.2)',
+                            'rgba(255, 159, 64, 0.2)'
+                        ],
+                        borderColor: [
+                            'rgb(255, 99, 132)',
+                            'rgb(54, 162, 235)',
+                            'rgb(255, 205, 86)',
+                            'rgb(75, 192, 192)',
+                            'rgb(153, 102, 255)',
+                            'rgb(255, 159, 64)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100
+                        }
+                    }
+                }
+            });
+            
+            // Completion Chart
+            const completionCtx = document.getElementById('completionChart').getContext('2d');
+            const completionChart = new Chart(completionCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Biology', 'Math', 'Physics', 'Chemistry', 'AI', 'CS'],
+                    datasets: [{
+                        label: 'Completion Rate',
+                        data: [90, 85, 75, 80, 70, 88],
+                        backgroundColor: [
+                            'rgb(255, 99, 132)',
+                            'rgb(54, 162, 235)',
+                            'rgb(255, 205, 86)',
+                            'rgb(75, 192, 192)',
+                            'rgb(153, 102, 255)',
+                            'rgb(255, 159, 64)'
+                        ]
+                    }]
+                }
+            });
+        });
+    </script>
+</body>
+</html>

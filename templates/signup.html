@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Signup - Smart3D</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <!-- Navbar -->
+  <header>
+    <a href="{{ url_for('index') }}">
+      <img src="{{ url_for('static', filename='assets/images/logo.png') }}" alt="Logo" class="logo">
+    </a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="{{ url_for('index') }}">Home</a></li>
+        <li><a href="{{ url_for('about') }}">About</a></li>
+        <li><a href="{{ url_for('courses') }}">Courses</a></li>
+        <li><a href="{{ url_for('login') }}">Login</a></li>
+        <li><a href="{{ url_for('signup') }}" class="active">Signup</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Signup Form -->
+  <section class="auth-section">
+    <div class="auth-box">
+      <h2>Signup</h2>
+      <form method="POST" action="{{ url_for('signup') }}">
+        <input type="text" name="username" placeholder="Full Name" required />
+        <input type="email" name="email" placeholder="Email" required />
+        <input type="password" name="password" placeholder="Password" required />
+
+        <!-- Role Selector -->
+        <select name="role" required>
+          <option value="student">Student</option>
+          <option value="admin">Admin</option>
+        </select>
+
+        <button type="submit">Signup</button>
+      </form>
+
+      <p class="signup-link">
+        Already have an account? <a href="{{ url_for('login') }}">Login</a>
+      </p>
+    </div>
+  </section>
+</body>
+</html>

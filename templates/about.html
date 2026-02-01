@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About - Smart3D</title>
+  <!-- CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <!-- Navbar -->
+  <header>
+    <a href="{{ url_for('index') }}">
+      <img src="{{ url_for('static', filename='assets/images/logo.png') }}" alt="Logo" class="logo">
+    </a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="{{ url_for('index') }}">Home</a></li>
+        <li><a href="{{ url_for('about') }}" class="active">About</a></li>
+        <li><a href="{{ url_for('courses') }}">Courses</a></li>
+      
+       <li><a href="{{ url_for('login') }}">Login</a></li>
+        <li><a href="{{ url_for('signup') }}">Signup</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- About Section -->
+  <section class="about-section">
+    <div class="about-box">
+      <h2>About Us</h2>
+      <p>
+        Smart 3D Learning is a platform offering immersive 3D-based education with AI-powered tutors. 
+        Our mission is to make learning engaging, interactive, and effective. <br><br>
+        We cover multiple subjects like <strong>Biology, Math, Physics, and Chemistry</strong>, 
+        providing students with interactive lessons, quizzes, and real-time assessments.
+      </p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Smart 3D Learning. All rights reserved.</p>
+  </footer>
+</body>
+</html>

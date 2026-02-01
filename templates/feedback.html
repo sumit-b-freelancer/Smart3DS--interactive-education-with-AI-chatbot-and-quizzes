@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Feedback - Smart3D Learning</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .feedback-container {
+            max-width: 600px;
+            margin: 50px auto;
+            background: #1e1e2e;
+            padding: 20px;
+            border-radius: 10px;
+            color: white;
+        }
+        h2 { text-align: center; color: #b19cd9; }
+        .result { text-align: center; margin-bottom: 20px; }
+        .mistakes { margin-top: 20px; }
+        .mistakes h3 { color: #ff6b6b; }
+        .mistakes ul { list-style: none; padding: 0; }
+        .mistakes li { margin: 5px 0; background: #2c2c3c; padding: 8px; border-radius: 6px; }
+        .btn { display: inline-block; margin-top: 20px; padding: 10px 15px; background: #6c63ff; color: white; border-radius: 6px; text-decoration: none; }
+        .btn:hover { background: #574b90; }
+    </style>
+</head>
+<body>
+    <div class="feedback-container">
+        <h2>{{ subject|capitalize }} Quiz Feedback</h2>
+        <div class="result">
+            <h3>Your Score: {{ score }}/{{ total }}</h3>
+        </div>
+
+        {% if feedback %}
+        <div class="mistakes">
+            <h3>Questions you got wrong:</h3>
+            <ul>
+                {% for item in feedback %}
+                <li>
+                    <b>Q:</b> {{ item.question }}<br>
+                    <b>Your answer:</b> {{ item.your_answer }}<br>
+                    <b>Correct answer:</b> {{ item.correct }}
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% else %}
+        <p style="text-align:center;">🎉 Great job! You got all questions correct.</p>
+        {% endif %}
+
+        <div style="text-align:center;">
+            <a href="{{ url_for('quizzes') }}" class="btn">Back to Quizzes</a>
+        </div>
+    </div>
+</body>
+</html>

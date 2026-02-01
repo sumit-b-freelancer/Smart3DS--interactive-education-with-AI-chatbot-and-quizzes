@@ -1,0 +1,441 @@
+/* ===========================
+   Reset
+=========================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  background: #111; /* darker to prevent white on scroll */
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ===========================
+   Navbar
+=========================== */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 50px;
+  background: #6c63ff;
+}
+header .logo {
+  height: 60px;
+}
+header nav ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+header nav ul li {
+  display: inline;
+}
+header nav ul li a {
+  text-decoration: none;
+  color: white;
+  font-weight: 500;
+  transition: 0.3s;
+}
+header nav ul li a:hover,
+header nav ul li a.active {
+  color: #ddd;
+}
+
+/* ===========================
+   Hero Section (Home)
+=========================== */
+.hero {
+  position: relative;
+  height: 85vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+  overflow: hidden;
+}
+.bg-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
+.hero-text {
+  position: relative;
+  z-index: 1;
+  background: rgba(0, 0, 0, 0.4);
+  padding: 20px;
+  border-radius: 8px;
+}
+.hero-text h1 {
+  font-size: 2.5rem;
+}
+.hero-text p {
+  font-size: 1.2rem;
+}
+.hero-text .btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 10px 20px;
+  background: #6c63ff;
+  color: #fff;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+.hero-text .btn:hover {
+  background: #574eda;
+}
+
+/* ===========================
+   Auth Pages (Login & Signup)
+=========================== */
+.auth-section { 
+  display: flex; 
+  justify-content: center; 
+  align-items: center; 
+  min-height: 80vh; 
+  background: linear-gradient(135deg, #6c63ff, #9f7eff); 
+}
+.auth-box { 
+  background: #fff; 
+  padding: 40px; 
+  border-radius: 12px; 
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2); 
+  text-align: center; 
+  width: 320px; 
+}
+.auth-box input, 
+.auth-box select { 
+  width: 100%; 
+  padding: 12px; 
+  margin: 10px 0; 
+  border-radius: 6px; 
+  border: 1px solid #ccc; 
+}
+.auth-box button { 
+  width: 100%; 
+  padding: 12px; 
+  margin-top: 10px; 
+  background: #6c63ff; 
+  color: #fff; 
+  border: none; 
+  border-radius: 6px; 
+  cursor: pointer; 
+  transition: 0.3s; 
+}
+.auth-box button:hover { 
+  background: #574eda; 
+}
+.auth-box a { 
+  color: #6c63ff; 
+  text-decoration: none; 
+}
+.auth-box a:hover { 
+  text-decoration: underline; 
+}
+
+/* ===========================
+   Courses Section
+=========================== */
+.courses-section {
+  text-align: center;
+  padding: 80px 20px;
+  background: #6c63ff;
+  color: white;
+}
+.courses-section h2 {
+  font-size: 2.5rem;
+  margin-bottom: 50px;
+}
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* ✅ responsive */
+  gap: 25px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.course-card {
+  background: rgba(0, 0, 0, 0.85);
+  border: 2px solid #fff;
+  border-radius: 16px;
+  padding: 25px 20px;
+  text-align: center;
+  color: white;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.course-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+}
+.course-icon {
+  font-size: 45px;
+  margin-bottom: 12px;
+}
+.course-card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 12px;
+}
+.course-card p {
+  font-size: 0.9rem;
+  margin-bottom: 15px;
+  color: #ddd;
+}
+.course-card .btn {
+  display: inline-block;
+  padding: 10px 20px;
+  background: linear-gradient(90deg, #6c63ff, #9f7eff);
+  color: white;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  margin-top: 5px;
+  transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+.course-card .btn:hover {
+  transform: scale(1.08);
+  background: linear-gradient(90deg, #574eda, #7d6cff);
+  box-shadow: 0px 4px 15px rgba(108, 99, 255, 0.7);
+}
+
+/* ✅ Secondary Button */
+.btn-secondary {
+  display: inline-block;
+  padding: 8px 16px;
+  margin-top: 8px;
+  background: #333;
+  color: #fff;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+.btn-secondary:hover {
+  background: #555;
+  transform: scale(1.05);
+}
+
+/* ===========================
+   About Section
+=========================== */
+.about-section {
+  padding: 80px 20px;
+  background: #f9f9f9;
+  text-align: center;
+}
+.about-box {
+  max-width: 800px;
+  margin: auto;
+  background: #fff;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+.about-box h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  color: #6c63ff;
+}
+.about-box p {
+  font-size: 1.1rem;
+  color: #444;
+  line-height: 1.6;
+}
+
+/* ===========================
+   Dashboard
+=========================== */
+.dashboard-section {
+  padding: 100px 20px;
+  background: #6c63ff;
+  color: white;
+  text-align: center;
+}
+.dashboard-box {
+  max-width: 900px;
+  margin: auto;
+  background: rgba(0, 0, 0, 0.75);
+  padding: 40px;
+  border-radius: 16px;
+  border: 2px solid #fff;
+}
+.dashboard-box h2 {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+  color: #fff;
+}
+.dashboard-box p {
+  margin-bottom: 40px;
+  font-size: 1.2rem;
+  color: #ddd;
+}
+
+/* ===========================
+   Subject Colors
+=========================== */
+.course-card.biology .course-icon { color: #4caf50; }
+.course-card.math .course-icon { color: #ff9800; }
+.course-card.physics .course-icon { color: #2196f3; }
+.course-card.chemistry .course-icon { color: #9c27b0; }
+.course-card.ai .course-icon { color: #f44336; }
+.course-card.cs .course-icon { color: #00bcd4; }
+
+.course-card:hover .course-icon {
+  transform: scale(1.2) rotate(5deg);
+  text-shadow: 0px 0px 15px rgba(108, 99, 255, 0.9);
+}
+
+/* ===========================
+   Lessons Section
+=========================== */
+.lessons-section {
+  text-align: center;
+  padding: 80px 20px;
+  background: #2a2a40; /* dark blue/gray background */
+  color: white;
+}
+
+.lessons-section h2 {
+  font-size: 2.5rem;
+  margin-bottom: 40px;
+  color: #fff;
+}
+
+.lessons-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.lesson-card {
+  background: #1e1e2f;
+  border: 2px solid #6c63ff;
+  border-radius: 16px;
+  padding: 25px 20px;
+  text-align: center;
+  color: white;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.lesson-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+}
+
+.lesson-icon {
+  font-size: 45px;
+  margin-bottom: 12px;
+  color: #9f7eff;
+}
+
+.lesson-card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 12px;
+}
+
+.lesson-card p {
+  font-size: 0.9rem;
+  margin-bottom: 15px;
+  color: #ddd;
+}
+
+.lesson-card .btn {
+  display: inline-block;
+  padding: 10px 20px;
+  background: linear-gradient(90deg, #6c63ff, #9f7eff);
+  color: white;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.lesson-card .btn:hover {
+  transform: scale(1.08);
+  background: linear-gradient(90deg, #574eda, #7d6cff);
+  box-shadow: 0px 4px 15px rgba(108, 99, 255, 0.7);
+}
+
+/* Lesson Page Layout */
+.lesson-layout {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+}
+
+/* Left side (3 cards stacked) */
+.lesson-content {
+  flex: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Each card */
+.lesson-card {
+  background: #1e1e2f;
+  color: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+  transition: transform 0.2s ease;
+}
+.lesson-card:hover {
+  transform: translateY(-5px);
+}
+.lesson-card h3 {
+  margin-bottom: 10px;
+  color: #9f7eff;
+}
+
+/* Right side (Chat box) */
+.chat-box {
+  flex: 1;
+  background: #f5f5ff;
+  border: 2px solid #ddd;
+  border-radius: 12px;
+  padding: 10px;
+  min-width: 300px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.chat-box h3 {
+  text-align: center;
+  margin-bottom: 10px;
+  color: #6c63ff;
+}
+.chat-box iframe {
+  border: none;
+  flex-grow: 1;
+}
+
+.quiz-container {
+    max-width: 600px;
+    margin: 30px auto;
+    background: #1e1e1e;
+    padding: 20px;
+    border-radius: 10px;
+    color: #ffffff; /* Text visible on dark background */
+}
+
+.quiz-container h2,
+.quiz-container p,
+.quiz-container label {
+    color: #ffffff !important;
+}
+
+.quiz-container input[type="radio"] {
+    margin-right: 5px;
+}
+

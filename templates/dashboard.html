@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard - Smart3D Learning</title>
+  <!-- Link CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <style>
+    .dashboard-container {
+      display: flex;
+      min-height: calc(100vh - 100px);
+    }
+    .left-content {
+      flex: 3;
+      padding: 20px;
+    }
+    .right-content {
+      flex: 2;
+      padding: 20px;
+      background: #1e1e2e;
+      border-radius: 10px;
+      margin: 20px;
+    }
+    .avatar-container { 
+      text-align: center; 
+      margin: 15px 0;
+    }
+    .avatar { 
+      width: 150px; 
+      height: 150px; 
+      border-radius: 50%; 
+      background: #6c63ff; 
+      margin: 0 auto; 
+      display: flex; 
+      align-items: center; 
+      justify-content: center; 
+      font-size: 60px; 
+      color: white;
+    }
+    .avatar-controls {
+      margin-top: 20px;
+    }
+    .avatar-btn {
+      background: #6c63ff;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin: 0 5px;
+    }
+    .model-frame {
+      width: 100%;
+      height: 300px;
+      border: none;
+      border-radius: 10px;
+      background: #2c2c3c;
+      margin-top: 20px;
+    }
+    .progress-card {
+      background: #1e1e2e;
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+    .progress-bar {
+      background: #333;
+      height: 20px;
+      border-radius: 10px;
+      margin-top: 10px;
+      overflow: hidden;
+    }
+    .progress {
+      background: #6c63ff;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header>
+    <a href="{{ url_for('index') }}">
+      <img src="{{ url_for('static', filename='assets/images/logo.png') }}" alt="Logo" class="logo">
+    </a>
+
+    <nav>
+      <ul class="nav-links">
+        <li><a href="{{ url_for('index') }}">Home</a></li>
+        <li><a href="{{ url_for('about') }}">About</a></li>
+        <li><a href="{{ url_for('courses') }}">Courses</a></li>
+        
+        {% if session.get("user_id") %}
+          <li><a href="{{ url_for('dashboard') }}" class="active">Dashboard</a></li>
+          <li><a href="{{ url_for('logout') }}">Logout</a></li>
+        {% else %}
+          <li><a href="{{ url_for('login') }}">Login</a></li>
+          <li><a href="{{ url_for('signup') }}">Signup</a></li>
+        {% endif %}
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Background Video -->
+  <video autoplay muted loop id="bg-video">
+    <source src="{{ url_for('static', filename='assets/images/background.mp4') }}" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+
+  <!-- Dashboard Section -->
+  <div class="dashboard-container">
+    <div class="left-content">
+      <div class="dashboard-box">
+        <h2>Welcome, {{ session.get('username', 'Student') }} 👋</h2>
+        <p>Your enrolled courses and progress are shown below:</p>
+
+        <div class="progress-card">
+          <h3>Biology</h3>
+          <div class="progress-bar">
+            <div class="progress" style="width: 60%;">60%</div>
+          </div>
+        </div>
+
+        <div class="progress-card">
+          <h3>Mathematics</h3>
+          <div class="progress-bar">
+            <div class="progress" style="width: 40%;">40%</div>
+          </div>
+        </div>
+
+        <div class="progress-card">
+          <h3>Physics</h3>
+          <div class="progress-bar">
+            <div class="progress" style="width: 25%;">25%</div>
+          </div>
+        </div>
+
+        <div class="progress-card">
+          <h3>Chemistry</h3>
+          <div class="progress-bar">
+            <div class="progress" style="width: 15%;">15%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="right-content">
+      <h2>Your Learning Avatar</h2>
+      <div class="avatar-container">
+        <div class="avatar" id="teachingAvatar">👩‍🏫</div>
+        <div class="avatar-controls">
+          <button class="avatar-btn" onclick="changeAvatar('👨‍🏫')">👨‍🏫</button>
+          <button class="avatar-btn" onclick="changeAvatar('👩‍🏫')">👩‍🏫</button>
+          <button class="avatar-btn" onclick="changeAvatar('🧑‍🔬')">🧑‍🔬</button>
+          <button class="avatar-btn" onclick="changeAvatar('👨‍💻')">👨‍💻</button>
+        </div>
+        <button class="avatar-btn" onclick="speakWelcome()" style="margin-top: 20px;">🔊 Welcome Message</button>
+      </div>
+
+      <h2>3D Learning Model</h2>
+      <iframe class="model-frame" src="https://threejs.org/examples/#webgl_animation_keyframes" allowfullscreen></iframe>
+      
+      <h2>Quick Actions</h2>
+      <div style="margin-top: 20px;">
+        <a href="{{ url_for('courses') }}" class="avatar-btn" style="text-decoration: none; display: inline-block; margin: 5px;">📚 Browse Courses</a>
+        <a href="{{ url_for('quizzes') }}" class="avatar-btn" style="text-decoration: none; display: inline-block; margin: 5px;">📝 Take Quiz</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Avatar Functions
+    function changeAvatar(emoji) {
+      document.getElementById("teachingAvatar").textContent = emoji;
+    }
+
+    function speakWelcome() {
+      const username = "{{ session.get('username', 'Student') }}";
+      const text = `Hello ${username}! Welcome to your Smart3D Learning dashboard. I'm your AI learning assistant and I'm here to help you succeed in your studies.`;
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "en-US";
+      utterance.rate = 0.9;
+      speechSynthesis.speak(utterance);
+    }
+  </script>
+</body>
+</html>
